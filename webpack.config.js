@@ -18,7 +18,6 @@ module.exports = (env, argv) => {
         {
           test: /\.m?js$/,
           exclude: /node_modules/,
-          type: 'javascript/auto',
           use: 'babel-loader',
         },
         // CSS
