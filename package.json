@@ -21,9 +21,12 @@
   "devDependencies": {
     "@babel/core": "^8.1.4",
     "@babel/preset-env": "^8.1.4",
+    "babel-eslint": "^10.1.0",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.5",
-    "eslint": "^10.16.0",
+    "eslint": "^7.32.0",
+    "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-plugin-import": "^2.32.0",
     "html-webpack-plugin": "^5.6.8",
     "mini-css-extract-plugin": "^2.10.2",
     "style-loader": "^4.0.0",

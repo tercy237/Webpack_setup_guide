@@ -1,6 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+
 module.exports = (env, argv) => {
   const isProd = argv.mode === 'production';
   return {
@@ -8,10 +9,10 @@ module.exports = (env, argv) => {
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: isProd ? '[name].[contenthash].js' : '[name].js',
-      clean: true,          // empties dist/ on every build
+      clean: true, // empties dist/ on every build
       publicPath: '/',
     },
-    devtool: isProd ? false : 'source-map',   // easier debugging in dev
+    devtool: isProd ? false : 'source-map', // easier debugging in dev
     module: {
       rules: [
         // JavaScript
@@ -42,14 +43,14 @@ module.exports = (env, argv) => {
     },
     plugins: [
       new HtmlWebpackPlugin({ template: './public/index.html' }),
-      isProd &&
-        new MiniCssExtractPlugin({ filename: '[name].[contenthash].css' }),
+      isProd
+        && new MiniCssExtractPlugin({ filename: '[name].[contenthash].css' }),
     ].filter(Boolean),
     devServer: {
       port: 3000,
       open: true,
       hot: true,
-      historyApiFallback: true,   // needed for single-page apps with routing
+      historyApiFallback: true, // needed for single-page apps with routing
     },
-      };
+  };
 };
